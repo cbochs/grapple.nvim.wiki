@@ -42,7 +42,7 @@ require("grapple.scope").root({ ".git", "Cargo.toml" })
 
 **API**: `require("grapple.scope").fallback(...)`
 
-**`...`**: [`Grapple.ScopeResolver[]`](#grapplescoperesolver)
+**`...`**: [`Grapple.ScopeResolver[]`](#grapplescoperesolver-1)
 
 **Example**
 
@@ -58,7 +58,7 @@ require("grapple.scope").fallback(
 
 **API**: `require("grapple.scope").invalidate(scooe_resolver)`
 
-**`scope_resolver`**: [`Grapple.ScopeKey`](#grapplescopekey) | [`Grapple.ScopeResolver[]`](#grapplescoperesolver)
+**`scope_resolver`**: [`Grapple.ScopeKey`](#grapplescopekey) | [`Grapple.ScopeResolver[]`](#grapplescoperesolver-1)
 
 **Example**
 
