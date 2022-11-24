@@ -127,6 +127,6 @@ require("grapple.scope").invalidate(resolver.key)
 ### `Grapple.ScopeKey`
 ### `Grapple.ScopePath`
 ### `Grapple.ScopeFunction`
-### `Grapple.ScopeResolver
+### `Grapple.ScopeResolver`
 ### `Grapple.Scope`
 
