@@ -6,12 +6,12 @@
 
 **API**: `require("grapple.scope").resolver(scope_function, opts)`
 
-**`scope_function`**: [`Grapple.ScopeFunction`]()
+**`scope_function`**: [`Grapple.ScopeFunction`](#grapplescopefunction)
 
-**`opts`**: [`Grapple.ScopeOptions`]()
+**`opts?`**: [`Grapple.ScopeOptions`](#grapplescopeoptions)
 
-* **`key`**: `string`
-* **`cache`**: `boolean` | `string` | `string[]` (optional, default: `true`)
+* **`key?`**: `string`
+* **`cache?`**: `boolean` | `string` | `string[]` (default: `true`)
 
 **Example**
 
@@ -23,11 +23,28 @@ end, { key = "my key", cache = "DirChanged" })
 
 ### `grapple.scope#root`
 
+**API**: `require("grapple.scope").root(root_names, opts)`
+
+**`root_names`**: `string` | `string[]`
+
+**`opts?`**: [`Grapple.ScopeOptions`](#grapplescopeoptions)
+
+* **`key?`**: `string`
+* **`cache?`**: `boolean` | `string` | `string[]` (default: `"DirChanged"`)
+
+**Example**
+
+```lua
+require("grapple.scope").root({ ".git", "Cargo.toml" })
+```
+
 ### `grapple.scope#fallback`
 
-### `grapple.scope#invalidate`
+**API**: `require("grapple.scope").fallback(...)`
 
-## More Examples
+**`...`**: [`Grapple.ScopeResolver[]`](#grapplescoperesolver)
+
+**Example**
 
 ```lua
 require("grapple.scope").fallback(
@@ -36,6 +53,28 @@ require("grapple.scope").fallback(
     require("grapple.scope").resolvers.static
 )
 ```
+
+### `grapple.scope#invalidate`
+
+**API**: `require("grapple.scope").invalidate(scooe_resolver)`
+
+**`scope_resolver`**: [`Grapple.ScopeKey`](#grapplescopekey) | [`Grapple.ScopeResolver[]`](#grapplescoperesolver)
+
+**Example**
+
+```lua
+require("grapple.scope").invalidate("static")
+```
+
+```lua
+require("grapple.scope").resolver(function()
+    return vim.fn.getcwd()
+end, { key = "my resolver" })
+
+require("grapple.scope").invalidate("my resolver")
+```
+
+## More Examples
 
 ### Caching - never invalidate scope path
 
@@ -82,4 +121,13 @@ require("grapple.scope").invalidate("my_resolver")
 -- Invalidate using the resolver's key
 require("grapple.scope").invalidate(resolver.key)
 ```
+
+## Types
+
+### `Grapple.ScopeOptions`
+### `Grapple.ScopeKey`
+### `Grapple.ScopePath`
+### `Grapple.ScopeFunction`
+### `Grapple.ScopeResolver
+### `Grapple.Scope`
 
