@@ -10,8 +10,7 @@ require("grapple.scope").resolver(function()
 end, { cache = true })
 ```
 
-### Never cache for scope path
-
+### Never cache scope path
 ```lua
 require("grapple.scope").resolver(function()
     return vim.fn.getcwd()
