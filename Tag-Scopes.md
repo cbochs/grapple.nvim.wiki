@@ -76,8 +76,7 @@ require("grapple.scope").invalidate("my resolver")
 
 ## More Examples
 
-### Caching - never invalidate scope path
-
+### Caching - cache scope path indefinitely
 Pass `cache = true` (default) to never reset the scope path once it has been resolved once.
 
 ```lua
